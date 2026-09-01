@@ -25,9 +25,17 @@ public class Poll {
     //options will be linked to poll and there will be votes which will also be linked to poll
 
     @ElementCollection
-    //element collection creates a separate table and it will take id from above and the options from here to create a table using those.
-    private List<String> options = new ArrayList<>(); //instead of creating a separate entity it auto creates a table using those 2 variables.
+    //element collection creates a separate table using poll_id from above and OptionVote entity columns.
+    //here along with option we are also storing OptionVote now, this has been done to store options with votes.
+    private List<OptionVote> options = new ArrayList<>(); //instead of creating a separate entity it auto creates a table using those 2 variables.
+    /*
+    so after updating the plan, we now have 2 tables instead of 3 tables (poll table which has id and question columns
+    and poll_options which has poll_id, vote_count, vote_option. poll_options has been commented out for now
+     */
 
-    @ElementCollection
+
+    /*@ElementCollection
     private List<Long> votes = new ArrayList<>();
+    we remove this for now since it does not meet out plans to link votes and options
+    */
 }
