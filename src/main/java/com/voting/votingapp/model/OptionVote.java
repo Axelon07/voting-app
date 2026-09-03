@@ -6,8 +6,8 @@ import lombok.NoArgsConstructor;
 
 /*
     entity created to merge votes and options together so that both can be tracked at the same time
-    without needing a seperate entity for both, we now will know which option  will have that
-    particular vote.
+    without needing a separate entity for both, we now will know which option  will have that
+    particular vote. If a poll is having 4 options, it means there are 4 objects each of every poll
  */
 @Data
 @NoArgsConstructor
