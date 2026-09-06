@@ -19,12 +19,12 @@ public class PollService {
 
     public void vote(Long pollId, int optionIndex) {
         /* Steps -
-        ->Get poll object from db
-        ->get all options
-        ->if index for vote isn't valid show error
-        ->get option that user selects and
-        ->then increment the vote against that option
-        -> save incremented vote option into the db
+        1.Get poll object from db
+        2.get all options
+        3.if index for vote isn't valid show error
+        4.get option that user selects and
+        5.then increment the vote against that option
+        6. save incremented vote option into the db
          */
 
         //step 1
