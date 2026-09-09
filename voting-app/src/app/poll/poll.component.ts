@@ -1,10 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { Poll } from '../poll.models';
 import { PollService } from '../poll.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-poll',
   standalone: true,
+  imports:[CommonModule, FormsModule],
   templateUrl: './poll.component.html',
   styleUrl: './poll.component.css'
 })
