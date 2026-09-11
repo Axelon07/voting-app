@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Poll } from '../poll.models';
 import { PollService } from '../poll.service';
 import { CommonModule } from '@angular/common';
@@ -14,7 +14,7 @@ import { FormsModule } from '@angular/forms';
 export class PollComponent implements OnInit{
   polls: Poll[] = [];
 
-  constructor(private pollService: PollService){
+  constructor(private pollService: PollService, private cdr: ChangeDetectorRef){
 
   }
 
@@ -28,7 +28,9 @@ export class PollComponent implements OnInit{
   loadPolls(){
     this.pollService.getPolls().subscribe({
       next: (data) => {
+        console.log('Polls received by Angular:', data);
         this.polls = data;
+        this.cdr.detectChanges();
       },
       error: (error) => {
         console.error("Error fetching polls: ", error);
